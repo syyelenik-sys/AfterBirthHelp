@@ -1,0 +1,426 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="VolunteerOrganizationModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AssignedRequests">
+          <Key>
+            <PropertyRef Name="AssignmentId" />
+          </Key>
+          <Property Name="AssignmentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RequestId" Type="int" Nullable="false" />
+          <Property Name="VolunteerId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Requests">
+          <Key>
+            <PropertyRef Name="RequestId" />
+          </Key>
+          <Property Name="RequestId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SeekingServiceId" Type="int" Nullable="false" />
+          <Property Name="RequestContent" Type="nvarchar" MaxLength="50" />
+          <Property Name="RequestStatus" Type="nchar" MaxLength="10" />
+          <Property Name="Date" Type="datetime" />
+          <Property Name="ServiceId" Type="int" Nullable="false" />
+          <Property Name="NumberOfHours" Type="int" />
+        </EntityType>
+        <EntityType Name="SeekingServices">
+          <Key>
+            <PropertyRef Name="SeekingServiceId" />
+          </Key>
+          <Property Name="SeekingServiceId" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="PhoneNumber" Type="nchar" MaxLength="10" />
+          <Property Name="Address" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Services">
+          <Key>
+            <PropertyRef Name="ServiceId" />
+          </Key>
+          <Property Name="ServiceId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServiceName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Volunteers">
+          <Key>
+            <PropertyRef Name="VolunteerId" />
+          </Key>
+          <Property Name="VolunteerId" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="PhoneNumber" Type="nchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="VolunteerService">
+          <Key>
+            <PropertyRef Name="VolunteerServiceId" />
+          </Key>
+          <Property Name="VolunteerServiceId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="VolunteerId" Type="int" Nullable="false" />
+          <Property Name="ServiceId" Type="int" Nullable="false" />
+          <Property Name="HoursPerMonth" Type="int" />
+        </EntityType>
+        <Association Name="FK__AssignedR__Reque__2F10007B">
+          <End Role="Requests" Type="Self.Requests" Multiplicity="1" />
+          <End Role="AssignedRequests" Type="Self.AssignedRequests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Requests">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="AssignedRequests">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__AssignedR__Volun__2E1BDC42">
+          <End Role="Volunteers" Type="Self.Volunteers" Multiplicity="1" />
+          <End Role="AssignedRequests" Type="Self.AssignedRequests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Volunteers">
+              <PropertyRef Name="VolunteerId" />
+            </Principal>
+            <Dependent Role="AssignedRequests">
+              <PropertyRef Name="VolunteerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Requests__Seekin__300424B4">
+          <End Role="SeekingServices" Type="Self.SeekingServices" Multiplicity="1" />
+          <End Role="Requests" Type="Self.Requests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SeekingServices">
+              <PropertyRef Name="SeekingServiceId" />
+            </Principal>
+            <Dependent Role="Requests">
+              <PropertyRef Name="SeekingServiceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Requests__Servic__30F848ED">
+          <End Role="Services" Type="Self.Services" Multiplicity="1" />
+          <End Role="Requests" Type="Self.Requests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Services">
+              <PropertyRef Name="ServiceId" />
+            </Principal>
+            <Dependent Role="Requests">
+              <PropertyRef Name="ServiceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Volunteer__Servi__31EC6D26">
+          <End Role="Services" Type="Self.Services" Multiplicity="1" />
+          <End Role="VolunteerService" Type="Self.VolunteerService" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Services">
+              <PropertyRef Name="ServiceId" />
+            </Principal>
+            <Dependent Role="VolunteerService">
+              <PropertyRef Name="ServiceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Volunteer__Volun__32E0915F">
+          <End Role="Volunteers" Type="Self.Volunteers" Multiplicity="1" />
+          <End Role="VolunteerService" Type="Self.VolunteerService" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Volunteers">
+              <PropertyRef Name="VolunteerId" />
+            </Principal>
+            <Dependent Role="VolunteerService">
+              <PropertyRef Name="VolunteerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="VolunteerOrganizationModelStoreContainer">
+          <EntitySet Name="AssignedRequests" EntityType="Self.AssignedRequests" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Requests" EntityType="Self.Requests" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SeekingServices" EntityType="Self.SeekingServices" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Services" EntityType="Self.Services" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Volunteers" EntityType="Self.Volunteers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VolunteerService" EntityType="Self.VolunteerService" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__AssignedR__Reque__2F10007B" Association="Self.FK__AssignedR__Reque__2F10007B">
+            <End Role="Requests" EntitySet="Requests" />
+            <End Role="AssignedRequests" EntitySet="AssignedRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK__AssignedR__Volun__2E1BDC42" Association="Self.FK__AssignedR__Volun__2E1BDC42">
+            <End Role="Volunteers" EntitySet="Volunteers" />
+            <End Role="AssignedRequests" EntitySet="AssignedRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Requests__Seekin__300424B4" Association="Self.FK__Requests__Seekin__300424B4">
+            <End Role="SeekingServices" EntitySet="SeekingServices" />
+            <End Role="Requests" EntitySet="Requests" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Requests__Servic__30F848ED" Association="Self.FK__Requests__Servic__30F848ED">
+            <End Role="Services" EntitySet="Services" />
+            <End Role="Requests" EntitySet="Requests" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Volunteer__Servi__31EC6D26" Association="Self.FK__Volunteer__Servi__31EC6D26">
+            <End Role="Services" EntitySet="Services" />
+            <End Role="VolunteerService" EntitySet="VolunteerService" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Volunteer__Volun__32E0915F" Association="Self.FK__Volunteer__Volun__32E0915F">
+            <End Role="Volunteers" EntitySet="Volunteers" />
+            <End Role="VolunteerService" EntitySet="VolunteerService" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="VolunteerOrganizationModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="AssignedRequests">
+          <Key>
+            <PropertyRef Name="AssignmentId" />
+          </Key>
+          <Property Name="AssignmentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RequestId" Type="Int32" Nullable="false" />
+          <Property Name="VolunteerId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Requests" Relationship="Self.FK__AssignedR__Reque__2F10007B" FromRole="AssignedRequests" ToRole="Requests" />
+          <NavigationProperty Name="Volunteers" Relationship="Self.FK__AssignedR__Volun__2E1BDC42" FromRole="AssignedRequests" ToRole="Volunteers" />
+        </EntityType>
+        <EntityType Name="Requests">
+          <Key>
+            <PropertyRef Name="RequestId" />
+          </Key>
+          <Property Name="RequestId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SeekingServiceId" Type="Int32" Nullable="false" />
+          <Property Name="RequestContent" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RequestStatus" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="Date" Type="DateTime" Precision="3" />
+          <Property Name="ServiceId" Type="Int32" Nullable="false" />
+          <Property Name="NumberOfHours" Type="Int32" />
+          <NavigationProperty Name="AssignedRequests" Relationship="Self.FK__AssignedR__Reque__2F10007B" FromRole="Requests" ToRole="AssignedRequests" />
+          <NavigationProperty Name="SeekingServices" Relationship="Self.FK__Requests__Seekin__300424B4" FromRole="Requests" ToRole="SeekingServices" />
+          <NavigationProperty Name="Services" Relationship="Self.FK__Requests__Servic__30F848ED" FromRole="Requests" ToRole="Services" />
+        </EntityType>
+        <EntityType Name="SeekingServices">
+          <Key>
+            <PropertyRef Name="SeekingServiceId" />
+          </Key>
+          <Property Name="SeekingServiceId" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Requests" Relationship="Self.FK__Requests__Seekin__300424B4" FromRole="SeekingServices" ToRole="Requests" />
+        </EntityType>
+        <EntityType Name="Services">
+          <Key>
+            <PropertyRef Name="ServiceId" />
+          </Key>
+          <Property Name="ServiceId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServiceName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Requests" Relationship="Self.FK__Requests__Servic__30F848ED" FromRole="Services" ToRole="Requests" />
+          <NavigationProperty Name="VolunteerService" Relationship="Self.FK__Volunteer__Servi__31EC6D26" FromRole="Services" ToRole="VolunteerService" />
+        </EntityType>
+        <EntityType Name="Volunteers">
+          <Key>
+            <PropertyRef Name="VolunteerId" />
+          </Key>
+          <Property Name="VolunteerId" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <NavigationProperty Name="AssignedRequests" Relationship="Self.FK__AssignedR__Volun__2E1BDC42" FromRole="Volunteers" ToRole="AssignedRequests" />
+          <NavigationProperty Name="VolunteerService" Relationship="Self.FK__Volunteer__Volun__32E0915F" FromRole="Volunteers" ToRole="VolunteerService" />
+        </EntityType>
+        <EntityType Name="VolunteerService">
+          <Key>
+            <PropertyRef Name="VolunteerServiceId" />
+          </Key>
+          <Property Name="VolunteerServiceId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="VolunteerId" Type="Int32" Nullable="false" />
+          <Property Name="ServiceId" Type="Int32" Nullable="false" />
+          <Property Name="HoursPerMonth" Type="Int32" />
+          <NavigationProperty Name="Services" Relationship="Self.FK__Volunteer__Servi__31EC6D26" FromRole="VolunteerService" ToRole="Services" />
+          <NavigationProperty Name="Volunteers" Relationship="Self.FK__Volunteer__Volun__32E0915F" FromRole="VolunteerService" ToRole="Volunteers" />
+        </EntityType>
+        <Association Name="FK__AssignedR__Reque__2F10007B">
+          <End Role="Requests" Type="Self.Requests" Multiplicity="1" />
+          <End Role="AssignedRequests" Type="Self.AssignedRequests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Requests">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="AssignedRequests">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__AssignedR__Volun__2E1BDC42">
+          <End Role="Volunteers" Type="Self.Volunteers" Multiplicity="1" />
+          <End Role="AssignedRequests" Type="Self.AssignedRequests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Volunteers">
+              <PropertyRef Name="VolunteerId" />
+            </Principal>
+            <Dependent Role="AssignedRequests">
+              <PropertyRef Name="VolunteerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Requests__Seekin__300424B4">
+          <End Role="SeekingServices" Type="Self.SeekingServices" Multiplicity="1" />
+          <End Role="Requests" Type="Self.Requests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SeekingServices">
+              <PropertyRef Name="SeekingServiceId" />
+            </Principal>
+            <Dependent Role="Requests">
+              <PropertyRef Name="SeekingServiceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Requests__Servic__30F848ED">
+          <End Role="Services" Type="Self.Services" Multiplicity="1" />
+          <End Role="Requests" Type="Self.Requests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Services">
+              <PropertyRef Name="ServiceId" />
+            </Principal>
+            <Dependent Role="Requests">
+              <PropertyRef Name="ServiceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Volunteer__Servi__31EC6D26">
+          <End Role="Services" Type="Self.Services" Multiplicity="1" />
+          <End Role="VolunteerService" Type="Self.VolunteerService" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Services">
+              <PropertyRef Name="ServiceId" />
+            </Principal>
+            <Dependent Role="VolunteerService">
+              <PropertyRef Name="ServiceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Volunteer__Volun__32E0915F">
+          <End Role="Volunteers" Type="Self.Volunteers" Multiplicity="1" />
+          <End Role="VolunteerService" Type="Self.VolunteerService" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Volunteers">
+              <PropertyRef Name="VolunteerId" />
+            </Principal>
+            <Dependent Role="VolunteerService">
+              <PropertyRef Name="VolunteerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="VolunteerOrganizationEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AssignedRequests" EntityType="Self.AssignedRequests" />
+          <EntitySet Name="Requests" EntityType="Self.Requests" />
+          <EntitySet Name="SeekingServices" EntityType="Self.SeekingServices" />
+          <EntitySet Name="Services" EntityType="Self.Services" />
+          <EntitySet Name="Volunteers" EntityType="Self.Volunteers" />
+          <EntitySet Name="VolunteerService" EntityType="Self.VolunteerService" />
+          <AssociationSet Name="FK__AssignedR__Reque__2F10007B" Association="Self.FK__AssignedR__Reque__2F10007B">
+            <End Role="Requests" EntitySet="Requests" />
+            <End Role="AssignedRequests" EntitySet="AssignedRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK__AssignedR__Volun__2E1BDC42" Association="Self.FK__AssignedR__Volun__2E1BDC42">
+            <End Role="Volunteers" EntitySet="Volunteers" />
+            <End Role="AssignedRequests" EntitySet="AssignedRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Requests__Seekin__300424B4" Association="Self.FK__Requests__Seekin__300424B4">
+            <End Role="SeekingServices" EntitySet="SeekingServices" />
+            <End Role="Requests" EntitySet="Requests" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Requests__Servic__30F848ED" Association="Self.FK__Requests__Servic__30F848ED">
+            <End Role="Services" EntitySet="Services" />
+            <End Role="Requests" EntitySet="Requests" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Volunteer__Servi__31EC6D26" Association="Self.FK__Volunteer__Servi__31EC6D26">
+            <End Role="Services" EntitySet="Services" />
+            <End Role="VolunteerService" EntitySet="VolunteerService" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Volunteer__Volun__32E0915F" Association="Self.FK__Volunteer__Volun__32E0915F">
+            <End Role="Volunteers" EntitySet="Volunteers" />
+            <End Role="VolunteerService" EntitySet="VolunteerService" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="VolunteerOrganizationModelStoreContainer" CdmEntityContainer="VolunteerOrganizationEntities">
+          <EntitySetMapping Name="AssignedRequests">
+            <EntityTypeMapping TypeName="VolunteerOrganizationModel.AssignedRequests">
+              <MappingFragment StoreEntitySet="AssignedRequests">
+                <ScalarProperty Name="AssignmentId" ColumnName="AssignmentId" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="VolunteerId" ColumnName="VolunteerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Requests">
+            <EntityTypeMapping TypeName="VolunteerOrganizationModel.Requests">
+              <MappingFragment StoreEntitySet="Requests">
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="SeekingServiceId" ColumnName="SeekingServiceId" />
+                <ScalarProperty Name="RequestContent" ColumnName="RequestContent" />
+                <ScalarProperty Name="RequestStatus" ColumnName="RequestStatus" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="ServiceId" ColumnName="ServiceId" />
+                <ScalarProperty Name="NumberOfHours" ColumnName="NumberOfHours" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SeekingServices">
+            <EntityTypeMapping TypeName="VolunteerOrganizationModel.SeekingServices">
+              <MappingFragment StoreEntitySet="SeekingServices">
+                <ScalarProperty Name="SeekingServiceId" ColumnName="SeekingServiceId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Services">
+            <EntityTypeMapping TypeName="VolunteerOrganizationModel.Services">
+              <MappingFragment StoreEntitySet="Services">
+                <ScalarProperty Name="ServiceId" ColumnName="ServiceId" />
+                <ScalarProperty Name="ServiceName" ColumnName="ServiceName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Volunteers">
+            <EntityTypeMapping TypeName="VolunteerOrganizationModel.Volunteers">
+              <MappingFragment StoreEntitySet="Volunteers">
+                <ScalarProperty Name="VolunteerId" ColumnName="VolunteerId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VolunteerService">
+            <EntityTypeMapping TypeName="VolunteerOrganizationModel.VolunteerService">
+              <MappingFragment StoreEntitySet="VolunteerService">
+                <ScalarProperty Name="VolunteerServiceId" ColumnName="VolunteerServiceId" />
+                <ScalarProperty Name="VolunteerId" ColumnName="VolunteerId" />
+                <ScalarProperty Name="ServiceId" ColumnName="ServiceId" />
+                <ScalarProperty Name="HoursPerMonth" ColumnName="HoursPerMonth" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

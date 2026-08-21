@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>AfterBirthHelp</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f6f8;
+    --panel: #ffffff;
+    --border: #d7dbe0;
+    --text: #1c1e21;
+    --muted: #6b7280;
+    --accent: #2f6fed;
+    --accent-hover: #2559c4;
+    --ok: #1a7f37;
+    --err: #b3261e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181d;
+      --panel: #1e2127;
+      --border: #333844;
+      --text: #e6e8eb;
+      --muted: #9aa1ab;
+      --accent: #5b8def;
+      --accent-hover: #6f9bf5;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  header {
+    padding: 1.25rem 1.5rem 0.5rem;
+  }
+  header h1 { margin: 0 0 0.15rem; font-size: 1.4rem; }
+  header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  header p a { color: var(--accent); }
+  nav {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  nav button {
+    background: none;
+    border: none;
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  nav button.active {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+  main { padding: 1.5rem; max-width: 760px; margin: 0 auto; }
+  .tab { display: none; flex-direction: column; gap: 1.25rem; }
+  .tab.active { display: flex; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+  }
+  .card h2 { margin: 0 0 0.75rem; font-size: 1.05rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; }
+  label { font-size: 0.85rem; color: var(--muted); }
+  input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.4rem 0.6rem;
+    color: var(--text);
+    font-size: 0.9rem;
+    width: 90px;
+  }
+  input[type="month"] { width: 140px; }
+  button.action {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  button.action:hover { background: var(--accent-hover); }
+  .result {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+  }
+  .result.err { color: var(--err); }
+  table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.85rem; }
+  th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AfterBirthHelp</h1>
+  <p>Cross-platform stand-in for the WinForms GUI &mdash; see <a href="/swagger">/swagger</a> for the raw API.</p>
+</header>
+<nav>
+  <button class="tab-btn active" data-tab="requests">Requests</button>
+  <button class="tab-btn" data-tab="service">Service</button>
+  <button class="tab-btn" data-tab="volunteers">Volunteers</button>
+</nav>
+<main>
+
+  <section class="tab active" id="requests">
+    <div class="card">
+      <h2>Volunteers &amp; accepted requests for a service</h2>
+      <div class="row">
+        <label for="req-service-id">Service ID</label>
+        <input id="req-service-id" type="number" value="1" />
+        <button class="action" data-action="req-stats">Check</button>
+      </div>
+      <div class="result" id="req-stats-result"></div>
+    </div>
+
+    <div class="card">
+      <h2>Upcoming requests for a volunteer</h2>
+      <div class="row">
+        <label for="req-volunteer-id">Volunteer ID</label>
+        <input id="req-volunteer-id" type="number" value="1" />
+        <button class="action" data-action="req-upcoming">Show</button>
+      </div>
+      <div id="req-upcoming-result"></div>
+    </div>
+  </section>
+
+  <section class="tab" id="service">
+    <div class="card">
+      <h2>Does a service have sufficient hours?</h2>
+      <div class="row">
+        <label for="svc-service-id">Service ID</label>
+        <input id="svc-service-id" type="number" value="1" />
+        <label for="svc-month">Month</label>
+        <input id="svc-month" type="month" />
+        <button class="action" data-action="svc-sufficient">Check</button>
+      </div>
+      <div class="result" id="svc-sufficient-result"></div>
+    </div>
+
+    <div class="card">
+      <h2>Exclusive services for a volunteer</h2>
+      <div class="row">
+        <label for="svc-volunteer-id">Volunteer ID</label>
+        <input id="svc-volunteer-id" type="number" value="1" />
+        <button class="action" data-action="svc-exclusive">Check</button>
+      </div>
+      <div class="result" id="svc-exclusive-result"></div>
+    </div>
+  </section>
+
+  <section class="tab" id="volunteers">
+    <div class="card">
+      <h2>Volunteer with most remaining hours for a service</h2>
+      <div class="row">
+        <label for="vol-service-id">Service ID</label>
+        <input id="vol-service-id" type="number" value="1" />
+        <button class="action" data-action="vol-top">Find</button>
+      </div>
+      <div class="result" id="vol-top-result"></div>
+    </div>
+
+    <div class="card">
+      <h2>Remaining monthly hours for a volunteer</h2>
+      <div class="row">
+        <label for="vol-remaining-id">Volunteer ID</label>
+        <input id="vol-remaining-id" type="number" value="1" />
+        <button class="action" data-action="vol-remaining">Check</button>
+      </div>
+      <div class="result" id="vol-remaining-result"></div>
+    </div>
+
+    <div class="card">
+      <h2>Volunteer's monthly hours summary</h2>
+      <div class="row">
+        <label for="vol-summary-id">Volunteer ID</label>
+        <input id="vol-summary-id" type="number" value="1" />
+        <button class="action" data-action="vol-summary">Check</button>
+      </div>
+      <div class="result" id="vol-summary-result"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  function setResult(id, text, isError) {
+    const el = document.getElementById(id);
+    el.textContent = text;
+    el.classList.toggle("err", !!isError);
+  }
+
+  async function getJson(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+    return res.json();
+  }
+
+  document.querySelector('[data-action="req-stats"]').addEventListener("click", async () => {
+    const id = document.getElementById("req-service-id").value;
+    try {
+      const r = await getJson(`/api/services/${id}/stats`);
+      setResult("req-stats-result", `Number of volunteers for service: ${r.volunteers}, number of accepted requests for service: ${r.acceptedRequests}`);
+    } catch (e) { setResult("req-stats-result", "Error: " + e.message, true); }
+  });
+
+  document.querySelector('[data-action="req-upcoming"]').addEventListener("click", async () => {
+    const id = document.getElementById("req-volunteer-id").value;
+    const target = document.getElementById("req-upcoming-result");
+    try {
+      const rows = await getJson(`/api/volunteers/${id}/upcoming-requests`);
+      if (!rows.length) { target.innerHTML = '<div class="result">No upcoming requests.</div>'; return; }
+      const cols = [["seekerName","Seeker"],["seekerPhoneNumber","Phone"],["address","Address"],["serviceName","Service"],["requestContent","Request"],["date","Date"]];
+      let html = "<table><tr>" + cols.map(c => `<th>${c[1]}</th>`).join("") + "</tr>";
+      for (const row of rows) {
+        html += "<tr>" + cols.map(c => `<td>${c[0] === "date" ? new Date(row[c[0]]).toLocaleDateString() : row[c[0]]}</td>`).join("") + "</tr>";
+      }
+      html += "</table>";
+      target.innerHTML = html;
+    } catch (e) { target.innerHTML = `<div class="result err">Error: ${e.message}</div>`; }
+  });
+
+  document.querySelector('[data-action="svc-sufficient"]').addEventListener("click", async () => {
+    const id = document.getElementById("svc-service-id").value;
+    const monthVal = document.getElementById("svc-month").value; // "YYYY-MM"
+    if (!monthVal) { setResult("svc-sufficient-result", "Pick a month first.", true); return; }
+    const [year, month] = monthVal.split("-").map(Number);
+    try {
+      const r = await getJson(`/api/services/${id}/sufficient-hours?month=${month}&year=${year}`);
+      setResult("svc-sufficient-result", r.sufficient ? "Service has sufficient hours." : "Service does not have sufficient hours.");
+    } catch (e) { setResult("svc-sufficient-result", "Error: " + e.message, true); }
+  });
+
+  document.querySelector('[data-action="svc-exclusive"]').addEventListener("click", async () => {
+    const id = document.getElementById("svc-volunteer-id").value;
+    try {
+      const r = await getJson(`/api/volunteers/${id}/exclusive-service-count`);
+      setResult("svc-exclusive-result", `The volunteer has ${r.exclusiveServiceCount} unique services that only he provides.`);
+    } catch (e) { setResult("svc-exclusive-result", "Error: " + e.message, true); }
+  });
+
+  document.querySelector('[data-action="vol-top"]').addEventListener("click", async () => {
+    const id = document.getElementById("vol-service-id").value;
+    try {
+      const r = await getJson(`/api/services/${id}/top-volunteer`);
+      setResult("vol-top-result", `Volunteer with the most hours left for this service: ${r.name}, ${r.phone}`);
+    } catch (e) { setResult("vol-top-result", "Error: " + e.message, true); }
+  });
+
+  document.querySelector('[data-action="vol-remaining"]').addEventListener("click", async () => {
+    const id = document.getElementById("vol-remaining-id").value;
+    try {
+      const r = await getJson(`/api/volunteers/${id}/remaining-hours`);
+      setResult("vol-remaining-result", `Remaining hours: ${r.remainingHours}`);
+    } catch (e) { setResult("vol-remaining-result", "Error: " + e.message, true); }
+  });
+
+  document.querySelector('[data-action="vol-summary"]').addEventListener("click", async () => {
+    const id = document.getElementById("vol-summary-id").value;
+    try {
+      const r = await getJson(`/api/volunteers/${id}/monthly-hours`);
+      setResult("vol-summary-result", `Total hours donated this month: ${r.totalHours}\nAverage across services this month: ${r.avgHours}`);
+    } catch (e) { setResult("vol-summary-result", "Error: " + e.message, true); }
+  });
+</script>
+</body>
+</html>

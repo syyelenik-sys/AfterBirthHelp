@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="aa95b9d5e1564bbe8c7e7ae8facb6389" Name="Diagram1">
+        <EntityTypeShape EntityType="VolunteerOrganizationModel.AssignedRequests" Width="1.5" PointX="4.5" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VolunteerOrganizationModel.Requests" Width="1.5" PointX="2.625" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VolunteerOrganizationModel.SeekingServices" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VolunteerOrganizationModel.Services" Width="1.5" PointX="2.5" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="VolunteerOrganizationModel.Volunteers" Width="1.5" PointX="4.375" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="VolunteerOrganizationModel.VolunteerService" Width="1.5" PointX="5.75" PointY="2.75" IsExpanded="true" />
+        <AssociationConnector Association="VolunteerOrganizationModel.FK__AssignedR__Reque__2F10007B" ManuallyRouted="false" />
+        <AssociationConnector Association="VolunteerOrganizationModel.FK__AssignedR__Volun__2E1BDC42" ManuallyRouted="false" />
+        <AssociationConnector Association="VolunteerOrganizationModel.FK__Requests__Seekin__300424B4" ManuallyRouted="false" />
+        <AssociationConnector Association="VolunteerOrganizationModel.FK__Requests__Servic__30F848ED" ManuallyRouted="false" />
+        <AssociationConnector Association="VolunteerOrganizationModel.FK__Volunteer__Servi__31EC6D26" ManuallyRouted="false" />
+        <AssociationConnector Association="VolunteerOrganizationModel.FK__Volunteer__Volun__32E0915F" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
